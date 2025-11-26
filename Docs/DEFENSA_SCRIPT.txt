@@ -1,0 +1,34 @@
+Guión de demo paso a paso — Gestión Centro Médico
+
+Duración estimada: 6-8 minutos
+
+1) Inicio (30s)
+- Ejecutar la aplicación (`GestionCentroMedico.exe`).
+- Mostrar `FormPrincipal` y describir botones principales (Pacientes, Médicos, Usuarios).
+
+2) Gestión de Pacientes (2 min)
+- Abrir "Gestión Pacientes".
+- Mostrar el formulario, explicar campos y validaciones (DNI, nombre, apellido, teléfono, email, dirección).
+- Intentar crear paciente con DNI inválido o dirección con símbolo (ej.: "Calle 123 @") -> mostrar mensaje de validación.
+- Crear paciente válido (ej.: DNI 40236671, Nombre: Franco, Apellido: Galván).
+- Mostrar que aparece en el `DataGridView`.
+
+3) Ver ficha y validar (1.5 min)
+- Seleccionar paciente y click en "Ver Ficha Médica".
+- Explicar que la ficha se crea automáticamente si no existe (persistencia JSON).
+- Mostrar validación de "Grupo Sanguíneo" (ej.: ingresar "A+" y guardar) y validación de campos que no permiten símbolos.
+- Agregar una consulta (botón "Agregar Consulta") y comprobar que aparece en el historial.
+
+4) Explicar solución al bug del DataGridView (1 min)
+- Describir la excepción `IndexOutOfRangeException` por `CurrencyManager.Item(-1)`.
+- Mostrar brevemente el código donde se usa `BindingSource`, `ClearSelection()` y `CurrentCell = null`.
+- Explicar `BeginInvoke` al abrir modales para evitar reentradas de eventos del mouse.
+
+5) Conclusión y mejoras (1 min)
+- Resumir arquitectura: Modelos, Repositorio, JSON, UI.
+- Mencionar mejoras: hashing de contraseñas, pruebas unitarias, migración a DB.
+
+Notas para el presentador:
+- Mantén la demo interactiva y corta.
+- Ten a mano ejemplos de datos (DNI, nombres) para evitar errores al teclear.
+- Si te preguntan por seguridad, admite que actualmente las contraseñas no están hasheadas y propone solución.

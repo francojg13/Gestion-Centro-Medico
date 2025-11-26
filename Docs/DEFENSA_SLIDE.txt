@@ -1,0 +1,43 @@
+Slide: Resumen técnico y guión de demo
+
+Título: Gestión Centro Médico — Resumen técnico y demo
+
+1) Arquitectura & componentes
+- Modelos: `Paciente`, `Medico`, `Usuario`, `FichaMedica`, `Consulta` (carpeta `Modelos`).
+- Persistencia ligera: `JsonManager<T>` (archivos JSON en `Data\`).
+- Repositorio: `RepositorioDatos` (Singleton) — operaciones CRUD y punto único de acceso.
+- UI: WinForms con formularios por entidad (Pacientes, Médicos, Usuarios, Ficha Médica) en `Formularios\`.
+- Validaciones centralizadas: `Validaciones\Validaciones.cs` (DNI, email, teléfono, dirección, grupo sanguíneo, usuario/contraseña).
+- Enlace de datos: `BindingSource` + `DataGridView` (solución a crash por CurrencyManager).
+
+2) Conceptos clave para explicar
+- Clase: unidad de datos/funcionalidad. Ej.: `Paciente`.
+- Propiedad: acceso a datos (ej.: `DNI`).
+- Constructor: inicializa objetos; existe constructor vacío para serialización JSON.
+- Método: comportamiento (ej.: `Paciente.ObtenerEdad()`).
+- Encapsulación y composición: `FichaMedica` contiene `List<Consulta>`.
+- Patrón Repositorio + Singleton: centraliza datos y persistencia (ventajas y limitaciones).
+- Manejo de errores y validación: `try/catch`, mensajes al usuario; validaciones en `Validaciones`.
+
+3) Bug resuelto (crash índice -1)
+- Síntoma: `IndexOutOfRangeException` en `CurrencyManager.Item(-1)` al primer click en grids.
+- Causa: `DataGridView` con `CurrentCell` inválido combinado con eventos de mouse en el mismo flujo.
+- Solución: usar `BindingSource`, `ClearSelection()` y `CurrentCell = null`, y abrir modales con `BeginInvoke` cuando corresponde.
+
+4) Guión corto de la demo (pasos)
+- Abrir proyecto ? ejecutar `FormPrincipal`.
+- Abrir `Gestión Pacientes`.
+- Intentar crear paciente inválido ? ver mensaje de validación (DNI / dirección).
+- Crear paciente válido ? aparece en grid sin crash.
+- Abrir `Ver Ficha Médica` ? probar validaciones (grupo sanguíneo A+/O-, observaciones sin símbolos).
+- Agregar consulta ? verificar historial y persistencia en `Data\fichasMedicas.json`.
+- Mostrar `Data\` y comentar `JsonManager`.
+
+5) Mejoras sugeridas y próximos pasos
+- Hashing de contraseñas (bcrypt/Argon2) antes de persistir.
+- Pruebas unitarias (xUnit) para `Validaciones` y `RepositorioDatos`.
+- Migración a DB (SQLite/SQL Server) y usar DI en lugar de Singleton.
+- Logging estructurado y manejo transaccional al guardar datos.
+
+---
+Notas: llevar rutas de archivos y ejemplos cortos (DNI ejemplo: 40236671). Mantener la demo entre 6-8 minutos.

@@ -1,0 +1,25 @@
+Preguntas y respuestas para practicar (defensa)
+
+1) ¿Por qué elegiste JSON en lugar de una base de datos?
+- Respuesta: Por simplicidad, portabilidad y facilidad de implementación en un proyecto de demostración. Permite persistencia sin servidor. Para producción recomendaría migrar a SQLite o SQL Server y usar acceso a datos con transacciones.
+
+2) ¿Cómo proteges las contraseñas?
+- Respuesta: Actualmente se almacenan en texto plano (reconozco la limitación). Plan inmediato: aplicar hashing y sal (bcrypt o Argon2) antes de guardar y verificar usando la función de hashing al autenticar.
+
+3) ¿Cómo manejarías concurrencia y consistencia?
+- Respuesta: JSON no es ideal para concurrencia. Para múltiples hilos/usuarios migraría a DB con transacciones. También se puede implementar locking en `RepositorioDatos` y colas de escritura para minimizar conflictos.
+
+4) ¿Qué pruebas implementarías?
+- Respuesta: Unit tests para `Validaciones` (varios casos: emails, DNIs, teléfonos), y pruebas de integración para `RepositorioDatos` usando archivos temporales o mocking del `JsonManager`.
+
+5) ¿Por qué usaste Singleton para `RepositorioDatos`?
+- Respuesta: Sencillez: garantiza única fuente de datos en memoria. En aplicaciones más complejas usaría DI para facilitar testing y permitir múltiples instancias controladas.
+
+6) ¿Cómo solucionaste el crash por índice -1?
+- Respuesta: Identifiqué que `DataGridView` intentaba acceder a `CurrencyManager.Item(-1)`. Soluciones: usar `BindingSource`, limpiar selección con `ClearSelection()` y anular `CurrentCell = null` tras bind, y abrir formularios modales con `BeginInvoke` para evitar reentrada de eventos del mouse.
+
+7) ¿Qué mejoras de UX implementarías?
+- Respuesta: Validaciones en tiempo real (TextChanged), tooltips con ejemplos de formato, y mensajería no modal para errores leves.
+
+8) ¿Cómo auditarías los cambios de datos?
+- Respuesta: Añadir un sistema de logs con niveles (info/warn/error) y un histórico de cambios, guardado en archivo o DB con marca de tiempo y usuario.
